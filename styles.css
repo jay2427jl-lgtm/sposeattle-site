@@ -160,6 +160,150 @@ html.js .nav-toggle {
   padding: 4.5rem 0 4rem;
 }
 
+.hero-immersive {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(46rem, calc(100svh - 4.75rem));
+  padding: 4.5rem 0 5.5rem;
+}
+
+.hero-scene,
+.hero-poster,
+.hero-immersive canvas,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-scene {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-poster,
+.hero-immersive canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 48%;
+}
+
+.hero-immersive canvas {
+  display: block;
+}
+
+.hero-immersive canvas[hidden] {
+  display: none;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(14, 28, 47, 0.88) 0%, rgba(14, 28, 47, 0.62) 46%, rgba(14, 28, 47, 0.28) 100%),
+    linear-gradient(180deg, rgba(14, 28, 47, 0.22) 0%, rgba(14, 28, 47, 0.12) 48%, rgba(14, 28, 47, 0.58) 100%);
+}
+
+.hero-immersive .hero-grid,
+.hero-toolbar {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-immersive .area-panel {
+  background: rgba(14, 28, 47, 0.42);
+  padding: 1rem 1rem 1rem 1.5rem;
+}
+
+.hero-immersive h1,
+.hero-immersive .lead,
+.hero-immersive .area-panel,
+.hero-contact,
+.hero-credit {
+  text-shadow: 0 1px 10px rgba(14, 28, 47, 0.55);
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  margin: 1.15rem 0 0;
+}
+
+.hero-contact a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-contact a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-toolbar {
+  margin-top: 1.75rem;
+}
+
+.hero-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hero-tool {
+  background: rgba(14, 28, 47, 0.55);
+  color: var(--white);
+  border: 1px solid #8aa0b3;
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.hero-tool:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-tool-quiet {
+  background: transparent;
+}
+
+.hero-status,
+.hero-credit,
+.hero-consent p {
+  margin: 0.65rem 0 0;
+  color: #d7e0e8;
+  font-size: 0.9rem;
+}
+
+.hero-credit a {
+  color: #ffffff;
+}
+
+.hero-consent {
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  padding: 0.85rem 0.95rem;
+  background: rgba(14, 28, 47, 0.78);
+  border: 1px solid #4d6276;
+}
+
+.hero-track-video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-immersive.is-fallback canvas,
+.hero-immersive.is-fallback .hero-toolbar {
+  display: none;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.55fr 0.85fr;
@@ -572,6 +716,31 @@ textarea {
     padding-top: 3rem;
     padding-bottom: 3rem;
   }
+
+  .hero-immersive {
+    min-height: 0;
+    padding-top: 2.2rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .hero-immersive .area-panel {
+    padding: 1rem 0 0;
+    background: transparent;
+  }
+
+  .hero-toolbar {
+    margin-top: 1.1rem;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(14, 28, 47, 0.82) 0%, rgba(14, 28, 47, 0.7) 58%, rgba(14, 28, 47, 0.84) 100%);
+  }
+
+  .hero-poster,
+  .hero-immersive canvas {
+    object-position: 58% 42%;
+  }
 }
 
 @media (max-width: 760px) {
@@ -615,5 +784,10 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-immersive canvas,
+  .hero-immersive .hero-toolbar {
+    display: none;
   }
 }

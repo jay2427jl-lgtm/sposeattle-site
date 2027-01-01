@@ -11,6 +11,24 @@
     });
   }
 
+  if (document.querySelector("[data-hero-scene]")) {
+    var loadHero = function () {
+      import("/hero.js").catch(function () {});
+    };
+    var scheduleHero = function () {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(loadHero, { timeout: 1600 });
+      } else {
+        setTimeout(loadHero, 1);
+      }
+    };
+    if (document.readyState === "complete") {
+      scheduleHero();
+    } else {
+      window.addEventListener("load", scheduleHero);
+    }
+  }
+
   var form = document.getElementById("inquiry-form");
   if (!form) return;
 
