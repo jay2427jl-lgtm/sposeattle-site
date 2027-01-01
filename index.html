@@ -17,7 +17,17 @@
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/assets/hero/scene-poster.jpg" as="image">
   <script>document.documentElement.classList.add("js")</script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "@sparkjsdev/spark": "/vendor/spark.module.js"
+    }
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +63,12 @@
   </header>
   <main id="main">
 
-    <section class="hero">
+    <section class="hero hero-immersive" data-hero-scene>
+      <div class="hero-scene" aria-hidden="true">
+        <img class="hero-poster" src="/assets/hero/scene-poster.jpg" alt="" width="1440" height="760">
+        <canvas id="hero-canvas" hidden></canvas>
+        <div class="hero-shade"></div>
+      </div>
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Washington Clean Buildings Tier 2 Compliance</p>
@@ -63,6 +78,11 @@
             <a class="btn" href="/contact">Request a Building Review</a>
             <a class="btn btn-secondary" href="/partners">Partner With Us</a>
           </div>
+          <p class="hero-contact">
+            <a href="tel:+14254703197">(425) 470-3197</a>
+            <a href="mailto:jason@sposeattle.com">jason@sposeattle.com</a>
+            <a href="/contact">Contact</a>
+          </p>
         </div>
         <aside class="area-panel" aria-label="Service area">
           <h2>Service area</h2>
@@ -73,6 +93,22 @@
           </ul>
         </aside>
       </div>
+      <div class="hero-toolbar wrap" data-hero-controls>
+        <div class="hero-toolbar-actions">
+          <button class="hero-tool" type="button" data-hero-tilt hidden>Enable tilt</button>
+          <button class="hero-tool" type="button" data-hero-track aria-expanded="false" aria-pressed="false" aria-controls="hero-consent">Try head tracking</button>
+        </div>
+        <p class="hero-status" data-hero-status role="status" aria-live="polite"></p>
+        <div class="hero-consent" id="hero-consent" data-hero-consent hidden>
+          <p>Head tracking uses your camera on this device only. No video leaves your device, and nothing is uploaded or stored.</p>
+          <div class="hero-toolbar-actions">
+            <button class="hero-tool" type="button" data-hero-consent-start>Start camera</button>
+            <button class="hero-tool hero-tool-quiet" type="button" data-hero-consent-cancel>Not now</button>
+          </div>
+        </div>
+        <p class="hero-credit">Sample scan: <a href="https://superspl.at/scene/9f9cb98a" rel="noopener noreferrer">Technical_Room</a> by Adam Havkin, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+      </div>
+      <video id="hero-track-video" class="hero-track-video" playsinline muted hidden></video>
     </section>
 
     <section class="section">

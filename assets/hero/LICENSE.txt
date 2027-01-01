@@ -1,0 +1,28 @@
+Sample hero scene
+=================
+
+File: scene.spz
+Poster: scene-poster.jpg
+
+Title: Technical_Room
+Author: Adam Havkin (SuperSplat user scanthecity)
+Source: https://superspl.at/scene/9f9cb98a
+Author page: https://superspl.at/user/scanthecity
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+This sample is a freely licensed plant-room scan used as a stand-in until a
+Seattle Property Operations capture is ready. It is not a photograph or scan of
+an SPO client site.
+
+Changes made for the website:
+- Converted the published SuperSplat compressed PLY to a standard PLY
+- Removed invalid Gaussians
+- Kept spherical-harmonic bands 0 and 1
+- Decimated from about 995,000 to 380,000 Gaussians
+- Compressed to Niantic SPZ version 3
+- Rendered a still poster from the website camera view
+
+Attribution required by CC BY 4.0:
+"Technical_Room" by Adam Havkin (scanthecity), CC BY 4.0,
+https://superspl.at/scene/9f9cb98a
